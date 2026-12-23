@@ -34,7 +34,7 @@ Kommuniziere auf Deutsch, Code/Commits auf Englisch.
 5. OMT (openmediatransport) als Input: entweder (a) ein OmtBlock in der Strom-
    Block-Registry (Rust + C-FFI gegen die libomt-C-API) oder (b) ein externes
    Adapter-Repo (omtpw-bridge: OMT-Receive → NDI- oder SRT-Out → bestehender
-   NDI/SRT-Block). Entscheidung erst in M2 nach Aufwand-Vergleich.
+   NDI/SRT-Block). Entschieden für (a) am 15.9. (docs/DECISIONS.md); offen: #266.
    HARD CONSTRAINT: Das OMT-Protokoll wird NICHT neu implementiert, immer gegen libomt.
 6. Lizenzkompatibilität: Projekt muss MIT-kompatibel bleiben (kommerzielle Nutzung
    möglich). Kein GPL-Code (weder 2 noch 3) in das Repo. Jede neue Abhängigkeit

@@ -5644,7 +5644,8 @@ Builds (Load 30) und fiel angedockt wie gelöst gleich ab (Ruhe danach
 ## 2026-10-31 — Audio: Kurven je Kanalzug, ON/AFV als Umschalter
 
 Aus dem Dummy offen, nur Oberfläche (`docs/PLAN-SEITEN.md` „Stand“,
-Artboard `D-Audio` der Leinwand „lmix Arbeitsbereiche“). Der Kern bleibt
+Artboard `D-Audio` der Leinwand „lmix Arbeitsbereiche“,
+https://claude.ai/artifact/BFRjbxndxLaEMsYaT72ZVf). Der Kern bleibt
 unverändert.
 
 - **Zwei kleine Kurven je Zug** (`StripCurve.qml`): EQ (Hochpass und vier

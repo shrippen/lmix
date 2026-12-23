@@ -3,18 +3,6 @@
 Messwerte der Performance-Abnahmen. Neueste oben. H.n sind Hardware-Prüfpunkte; offene stehen
 in #262 und #263.
 
-## 2026-10-13/19 — Erledigte Hardware-Punkte
-
-- H.3 Quelle im Slot tauschen (CUDA, GL): Testbild → Testbild ohne Schwarz und ohne
-  wiederholtes Bild; Testbild → Datei hält das letzte Bild 1–3 Frames.
-- H.9 Warmlauf: erster Schnitt nach 2,4 s (CUDA) bzw. 3,1 s (GL), davon strom 1,1–1,3 s.
-- H.17 Signalverlust (SRT-Sender): „halten“ 6 s ohne Schwarzbild, „schwarz“ nach ~0,4 s,
-  Rückkehr ~0,2 s nach dem Sender.
-- H.22 Quelle → PGM: CUDA 56 ms, GL 56–64 ms, CPU 56 ms (CI-Budget nicht gesenkt).
-- H.27 Stinger mit Alpha (CUDA, GL, Abnahmetest): Schnitt darunter, Sperre bis zum Ende. Nicht
-  einzeln gemessen: Track-Matte auf GL, Clip-Ton, Auto-Play-Verzug.
-- H.29 Layouts (CUDA, GL, Abnahmetest): richtig; Last mit 4 Layouts à 4 Boxen nicht gemessen.
-
 ## Messmethode
 
 Werkzeug: Selbsttest `lmix-selftest` (kopflos, früher Teil der Console), gegen ein Release-Backend.
@@ -103,6 +91,18 @@ Last. Vorher (`sync=true` an den inter-Ausgängen des Mischers) zeigte
 | CPU, 8 Inputs, 3 Läufe (Load 125) | 90 ms | 45–85 ms |
 | GL, 4 Inputs, 3 Läufe (Load 132) | 90 ms | 9–68 ms |
 | Ton an der Aufnahme | 128–130 ms | 44–101 ms |
+
+## 2026-10-13/19 — Erledigte Hardware-Punkte
+
+- H.3 Quelle im Slot tauschen (CUDA, GL): Testbild → Testbild ohne Schwarz und ohne
+  wiederholtes Bild; Testbild → Datei hält das letzte Bild 1–3 Frames.
+- H.9 Warmlauf: erster Schnitt nach 2,4 s (CUDA) bzw. 3,1 s (GL), davon strom 1,1–1,3 s.
+- H.17 Signalverlust (SRT-Sender): „halten“ 6 s ohne Schwarzbild, „schwarz“ nach ~0,4 s,
+  Rückkehr ~0,2 s nach dem Sender.
+- H.22 Quelle → PGM: CUDA 56 ms, GL 56–64 ms, CPU 56 ms (CI-Budget nicht gesenkt).
+- H.27 Stinger mit Alpha (CUDA, GL, Abnahmetest): Schnitt darunter, Sperre bis zum Ende. Nicht
+  einzeln gemessen: Track-Matte auf GL, Clip-Ton, Auto-Play-Verzug.
+- H.29 Layouts (CUDA, GL, Abnahmetest): richtig; Last mit 4 Layouts à 4 Boxen nicht gemessen.
 
 ## 2026-10-09 — M3, Dauerlauf NFA.7, NVIDIA RTX 3090, CUDA-Mischer
 
