@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Long run on real hardware (HARDWARE-TODO H.10, H.18, H.22; LASTENHEFT
+# Long run on real hardware (time base, hardware encoders, latency; LASTENHEFT
 # NFA.7): engine with the GPU mixer, inputs that move, program switched
 # every 30 s, a recording, SRT streams to local receivers and an ISO
 # recording of input 1. Every 5 minutes it measures the latency source →

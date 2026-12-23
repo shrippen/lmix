@@ -60,7 +60,7 @@ impl MixerBackend {
     pub fn for_vendor(vendor: Vendor) -> Self {
         match vendor {
             Vendor::Nvidia => Self::Cuda,
-            // unverified: no AMD/Intel hardware tested yet (roadmap M5b).
+            // unverified: no AMD/Intel hardware tested yet (acceptance pending).
             Vendor::Amd | Vendor::Intel => Self::Gl,
         }
     }

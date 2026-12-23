@@ -6,7 +6,7 @@ import Kante
 import org.lmix.console
 
 /**
- * The Audio page (docs/PLAN-SEITEN.md): every input with sound as a
+ * The Audio page: every input with sound as a
  * channel strip (EQ and dynamics as small curves, fader, meter, ON/AFV,
  * mute, solo, tally),
  * the strip of the selected input to edit beside them (ChannelStripPanel),

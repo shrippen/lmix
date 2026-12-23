@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sound cues on a real sound device (HARDWARE-TODO H.37): strom and
+# Sound cues on a real sound device (SND.4, SND.12): strom and
 # lmix-core in the desktop session (PipeWire), then check.py. Needs real
 # hardware, so it stays out of CI.
 #

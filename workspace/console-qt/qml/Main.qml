@@ -3,7 +3,7 @@ import org.lmix.console
 
 /**
  * lmix: the window and its pages, in the order of the page bar
- * (docs/PLAN-SEITEN.md). The shell makes each page, in its stack or in a
+ * (one app with pages). The shell makes each page, in its stack or in a
  * window of its own (a detached page).
  */
 AppShell {

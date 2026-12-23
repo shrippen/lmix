@@ -8,7 +8,7 @@ import Kante
 import org.lmix.console
 
 /**
- * The lmix window (docs/PLAN-SEITEN.md): a header with the file menu and
+ * The lmix window: a header with the file menu and
  * the state of the show, the current page's title row and the lock, the
  * pages (Mix, Show, ...) one at a time, and the page bar at the foot with
  * the page's panic and "Panic all" (narrow or a colour band, as chosen in

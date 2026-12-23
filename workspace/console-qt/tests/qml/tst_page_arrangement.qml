@@ -3,7 +3,7 @@ import QtTest
 import "../../qml"
 
 /**
- * Detached pages (docs/PLAN-SEITEN.md, "Seiten lösbar"): which pages are
+ * Detached pages: which pages are
  * out and where their windows were, as AppShell keeps it in the settings
  * (PageArrangement), and the window a page goes to (PageWindow).
  */

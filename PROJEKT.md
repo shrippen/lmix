@@ -2,13 +2,12 @@
 
 ## Kontext
 Ziel: eine native Linux-Desktop-App `lmix` über einem gemeinsamen `lmix-core`, mit
-Seiten, zwischen denen eine Leiste am Fuß des Fensters umschaltet (wie Resolve;
-`docs/PLAN-SEITEN.md`):
+Seiten, zwischen denen eine Leiste am Fuß des Fensters umschaltet (wie Resolve):
 - **Mix**: Software-Vision-Mixer (PGM/PVW-Schalter) ca. auf vMix-Niveau
   (`docs/LASTENHEFT.md`).
 - **Show**: Ablauf nach Drehbuch, vorbereitete Cue-Folge mit GO, Vorbild QLab 5
   (`docs/LASTENHEFT-SHOW.md`; Theater, Ausstellung, Spieltisch).
-- **Audio**, **Outputs**, **Setup**; später **Light** (Lichtpult mit Effekten, todo).
+- **Audio**, **Outputs**, **Setup**; später **Light** (Lichtpult mit Effekten, #269).
 - Daneben **lmix tools** (eigenes Repo `../lmix-tools`): Werkzeuge für NDI und
   OMT nach dem Vorbild der NDI Tools; gemeinsamer Code (OMT-Element, Quellen,
   Videofläche) entsteht dort und wird hier genutzt (dort Lastenheft §6.3).
@@ -41,7 +40,7 @@ Kommuniziere auf Deutsch, Code/Commits auf Englisch.
    möglich). Kein GPL-Code (weder 2 noch 3) in das Repo. Jede neue Abhängigkeit
    prifen, Lizenz in der Commit-Meldung dokumentieren.
 7. Ein Kern, eine Oberfläche mit Seiten (User 2026-10-23, Konzept A,
-   `docs/PLAN-SEITEN.md`): ein Programm `lmix`, Seiten Mix, Show, Audio, Outputs,
+   DECISIONS): ein Programm `lmix`, Seiten Mix, Show, Audio, Outputs,
    Setup (später Light), Leiste am Fuß; ein Seitenwechsel hält nichts an. Neue
    Pulte kommen als Seite, nicht als eigenes Programm oder Plugin. Mehrere
    Oberflächen greifen parallel auf `lmix-core` zu, auch übers Netz (Arbeitsplätze
@@ -103,72 +102,6 @@ Der Soll-Aufbau (Bausteine, Schichten, wo Neues hingehört) steht in `ARCHITECTU
 - Logge alle signifikanten Entscheidungen in docs/DECISIONS.md (Kontext, entgegengesetzte
   Optionen, Entscheidung, mit Datum).
 
-## Meilensteine
-
-Stand und weitere Meilensteine (M6–M9, Show-Modus S1–S3 mit eigener Zählung) in
-`docs/ROADMAP.md`; Abnahmen des Show-Modus in `LASTENHEFT-SHOW.md` §7. Die
-Abschnitte unten sind der ursprüngliche Auftrag für M0–M5.
-
-### M0 — Lokaler Build + Anatonie (Priorität 1, allein)
-- strom workspace klonen und COMPLETT nativ lauffähig machen: Server (Headless,
-  Loopback) + nativer egui-Client. Falls System-Pakete (GStreamer-Elemente,
-  wgpu/winit-Abhängigkeiten etc.) fehlen: in die Doku.
-- Deliverables:
-  * docs/BUILD.md — exakte, reproduzierbare Build-Kommandos für Server und Client.
-  * docs/STROM-ANATOMY.md — für den User verständlich: Flow-Lifecycle,
-    Block-Registry-Mechanik (wie ein Block registriert wird: Code-Beispiel),
-    Vision-Mixer-Flow-Typ (PVW/PGM-Struktur), Audio-Mixer, vollständiges
-    REST-+WS-API (inkl. Events/State-Diffing, Swagger referenzieren),
-    Storage-Modell (JSON vs. PostgreSQL), Property-System.
-  * docs/OMT-PLAN.md — Aufwand-Schätzung Options (a) vs. (b) für OMT (siehe oben),
-    inkl. libomt-Build-Anleitung (buildlinuxx64.sh, .NET 8 SDK nur für Kompierten,
-    ldd --verify der AOT-Abhängigkeiten auf unserem Host).
-- Akzeptanz: (1) nativer Client öffnet sich und spricht den Server; (2) ich kann per
-  App einen Vision-Mixer-Flow mit zwei Quelle (ffmpeg testsrc oder v4l2) anlegen
-  und sehen; (3) dieselben Aktionen per curl gegen die API aufweisbar;
-  (4) User hat die drei Doku gelesen und freigegeben.
-
-### M1 — Schalter-Console (GUI, der Kern des Produkts)
-- Neues "Console"-Panel in app-desktop (vMix-Workflow, nicht Node-Editor):
-  * PGM/PVW-Grid mit allen Quellen (Miniaturframes over WS), 
-  * take-cut (PGM/PVW-Swap), dip & wipe via bestehende Vision-Mixer-Transitions,
-  * Audio-Strip mit Fadern/Metering gegen den Audio-Mixer,
-  * Multimember (PGM/Preview/alle Quellen).
-  * Hotkeys auf Programm-Quelle (Taste 1-8), wie bei vMix.
-- HARD: nur bestehende Strom-API verwenden; keine Server-Änderung in M1.
-- Wenn egui an UX-Grenzen stösst (Dichte, Multi-Display, Frame-Refresh): NICHT
-  erzwungen, sondern in docs/DECISIONS.md dokumentieren — Entscheidung Qt/Tauri-Shell
-  spätestens in M3.
-- Akzeptanz: Ich schneide aus lauffenden Quellen in der Console genauso schnell
-  wie im Node-Editor; Hotkeys functional; Konsole zeigt Live-State korrekt auch
-  bei paralleler API-Operation (z. B. Quelle weg während Transition).
-
-### M2 — OMT-Input
-- Umsetzung von Options (a) oder (b) aus M0/OMT-PLAN-Entscheidung.
-  Falls (b): omtpw-bridge als eigenes Repo: OMT-Receive-Loop (libomt C-API,
-  SPSC-Queue, Frame-Drop bei Backpressure) → NDI-Send (bevorzugt, wegen
-  Latenz) oder SRT-Video (Fallback).
-- Akzeptanz: OMT-Loopback-Quelle (omtsendtest aus libomtnet/Examples) erscheint
-  als Quellen in der Console, ist schaltbar auf PGM; End-to-End-Latenz gemessen
-  und in docs/LATENCY.md dokumentiert (Zielbudget: < 5 Frames OMT-Rx → PGM-Ausgabe;
-  messen mit getreuen Zeitmarker-Bildern, keine Schätzung).
-
-### M3 — Output-Matrix + Robustheit-Basis
-- Min. 2 simultane Outputs (z. B. RTMP + SRT, oder SRT + MP4-Recording),
-  unabhängig schaltbare Record pro Quelle (MultiCorder-Prinzip).
-- Failover-Tests: Quelle verliert Mid-Transition / Stream bricht mid-Stream →
-  Program bleibt up (kein Crash, kein Black-Frame-Stau); Failback Test.
-- Latenz-Regression-Test in CI (testsrc-Zeitmarker, automatisierte Messung).
-- Entscheidung: GUI-Shell-Strategie (weiter egui vs. Qt/Tauri-Wrapper)
-  auf Basis der M1-M1-M1-Erfahrungen.
-
-### M4 & M5 — später, nach Freigabe
-- M4: Instant Replay (Ringbuffer), Lower Thirds/DSK — so weit der
-  Vision-Mixer/FX-Framework schon trägt; fehlende Features als gap im
-  docs/DECISIONS.md, nicht hacken.
-- M5: Robustness: 8h-Soak-Test mit Mixed-Load, Crash-Isolation-Test
-  (GUI kill -9 → Engine unverändert weiter), vollständige CI-Grüne.
-
 ## Exkludierte Ziele (explizit NICHT in diesem Scope)
 - Open Live, Node/TS, CouchDB, Kubernetes, Web-UI als Haupt-GUI
   (Web-Fernbedienung ist erlaubt, `docs/LASTENHEFT.md` E.1)
@@ -179,7 +112,6 @@ Abschnitte unten sind der ursprüngliche Auftrag für M0–M5.
 - GPU-FX-Neuentwicklung jenseits des Bestehenden
 - Aufgehoben 2026-10-08 (E.1): Control-Surfaces und 4K sind wieder im Scope
 
-## Sofort-Start-Weisung
-Beginne AUSCHLIESSLICH mit M0. Beende jede Meile mit einer klaren
-Abschlussmeldung: was läuft, welche Akzeptanzbefehle ich ausführen soll,
-welche offenen Risiken und welches die nächste Meile ist.
+## Pläne und Stand
+Pläne, Meilensteine und offene Punkte stehen in den Issues auf Gitea; Abnahmen des Show-Modus in
+`docs/LASTENHEFT-SHOW.md` §7.

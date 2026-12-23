@@ -4,7 +4,7 @@ import Kante
 
 /**
  * A time of a cue in the list (pre wait, duration, post wait) with its
- * progress (PLAN-SEITEN, click dummy): the set time, or while its part
+ * progress (click dummy): the set time, or while its part
  * runs the time gone, the field filling as it goes. A part that is over
  * stays full and shows the set time again.
  *

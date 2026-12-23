@@ -1,7 +1,7 @@
 # Lastenheft: lmix als Clean-Room-Reimplementierung von vMix
 
 Stand 2026-10-08. Einzige Grundlage: vMix User Guide 29
-(<https://www.vmix.com/help29/>). Ergänzt `PROJEKT.md` und `ROADMAP.md`; Abweichungen von
+(<https://www.vmix.com/help29/>). Ergänzt `PROJEKT.md`; Abweichungen von
 dort stehen in §6 zur Entscheidung, nicht stillschweigend.
 
 Dieses Dokument beschreibt **was** lmix können muss, nicht **wie**. Es ist
@@ -24,6 +24,8 @@ sind ein eigenes Projekt mit eigenem Lastenheft:
 <https://github.com/shrippen/lmix-tools> (`docs/LASTENHEFT.md`). Das
 OMT-Element für SRC.11 und OUT.6 entsteht dort und wird von strom geladen.
 
+H.n in der Status-Spalte: Hardware-Prüfpunkte, offene in den Issues #262 und #263.
+
 ---
 
 ## 0. Clean-Room-Regeln
@@ -34,7 +36,7 @@ Ziel: funktional gleichwertig, rechtlich unabhängig.
 |---|---|
 | CR.1 | Quelle für dieses Lastenheft: nur das öffentliche vMix-29-Handbuch. Andere Handbuchversionen, Herstellerseiten, Foren und Drittsoftware werden nicht ausgewertet. Kein Disassemblieren, Dekompilieren oder Debuggen von vMix-Programmen, kein Mitschnitt interner Protokolle von vMix-Komponenten untereinander. Ausnahme: Programme, die an vMix andocken (Bitfocus Companion, Stream-Deck-Plugins, Tally-Software), dienen als Referenz dafür, was die lmix-API leisten muss (API.9); sie sind keine Quelle für vMix-Verhalten, Code wird nicht übernommen. |
 | CR.2 | Anforderungen in eigenen Worten. Kein Handbuchtext, keine Screenshots, keine vMix-Grafiken im Repo. Die heruntergeladene Hilfe bleibt außerhalb des Repos. |
-| CR.3 | Umsetzung arbeitet nur gegen dieses Lastenheft, `ROADMAP.md` und offene Standards. Wer Code schreibt, liest dafür nicht im vMix-Handbuch nach; Lücken im Lastenheft werden hier ergänzt (mit Quelle), dann umgesetzt. |
+| CR.3 | Umsetzung arbeitet nur gegen dieses Lastenheft, die Issues auf Gitea und offene Standards. Wer Code schreibt, liest dafür nicht im vMix-Handbuch nach; Lücken im Lastenheft werden hier ergänzt (mit Quelle), dann umgesetzt. |
 | CR.4 | Keine vMix-Assets: keine Titelvorlagen, Stinger, LUTs, Virtual Sets, Icons, Sounds, Shortcut-Vorlagen. Eigene Vorlagen werden neu gestaltet. |
 | CR.5 | Eigene Namen in Oberfläche und Dateien: kein "vMix", "GT", "vMix Call", "MultiCorder", ".vmix". Begriffe siehe §1. Der Vergleich mit vMix steht nur in Doku. |
 | CR.6 | lmix hat eine eigene API (§3.15). Ein vMix-Kompatibilitätsmodus ist optional (API.8, K); falls gebaut, nur aus den Handbuchseiten zu HTTP-/TCP-API und Funktionsreferenz. |
@@ -340,7 +342,7 @@ Zurückgestellt (User 2026-10-08). Anforderungen bleiben als Ziel erhalten.
 
 | ID | Anforderung | Prio | Stand |
 |---|---|---|---|
-| RPL.1 | Daueraufnahme von bis 8 Live-Inputs (oder Program) in Sitzungsordner, Ton bis 4 Kanäle; Split alle 20 min; ältestes Material bei Platzmangel löschen (wählbar); mehrere Laufwerke | L | – (ROADMAP 4.5) |
+| RPL.1 | Daueraufnahme von bis 8 Live-Inputs (oder Program) in Sitzungsordner, Ton bis 4 Kanäle; Split alle 20 min; ältestes Material bei Platzmangel löschen (wählbar); mehrere Laufwerke | L | – (später) |
 | RPL.2 | Ereignisse: In/Out, Dauer, Tempo, aktivierte Kameras, Text je Kamera, Tags; 20 Ereignislisten mit Namen; ID mit fester Stellenzahl | L | – |
 | RPL.3 | Live- und Rückschau-Modus für Markierungen; Markieren per Taste ("letzte 5/10/20 s"), In/Out einzeln, Abbruch | L | – |
 | RPL.4 | Abspielkanäle A und B (gekoppelt oder getrennt), optional C/D als Vierfachansicht; Kamera je Kanal live wechseln | L | – |
@@ -420,7 +422,7 @@ Zurückgestellt (User 2026-10-08).
 
 | ID | Anforderung | Prio | Stand |
 |---|---|---|---|
-| CAL.1 | Gast tritt per Browser bei (Link + Kennwort/Token), Kamera + Mikrofon; ein Input je Gast; bis 8 Gäste | L | – (ROADMAP M6) |
+| CAL.1 | Gast tritt per Browser bei (Link + Kennwort/Token), Kamera + Mikrofon; ein Input je Gast; bis 8 Gäste | L | – (später) |
 | CAL.2 | Rückweg je Gast: Bild (Ausgang n oder keins), Ton (Master, Abhörweg, Bus A–G) mit automatischem Mix-Minus | L | – |
 | CAL.3 | Bandbreite Rückweg wählbar (bis 1080p); Gast-Bandbreite automatisch oder fest | L | – |
 | CAL.4 | Verbindungsmanager: Status grün/gelb/rot, Statistik (Auflösung, Bitrate, fps, Jitterpuffer), Text-Chat mit allen Gästen | L | – |
@@ -548,14 +550,14 @@ Audio-Effekte bleiben bei AUD.11.
 | ID | Anforderung | Prio |
 |---|---|---|
 | NFA.1 | Plattform: Linux x86-64 (aktuelle Ubuntu LTS, Fedora, Arch); NVIDIA, AMD, Intel gleichrangig, kein Rückfall auf CPU im Hot-Path | M |
-| NFA.2 | Kapazität (Kennzahl "max. Inputs @ Budget", `ROADMAP.md`): 16 × 1080p30 Live + PGM + Multiview + 2 Encodes ohne Drop; Ziel 4K30 mit 4 Live-Inputs | M |
+| NFA.2 | Kapazität (Kennzahl "max. Inputs @ Budget": 1080p30, PGM + Multiview + 2 Encodes, < 5 Frames Latenz, kein Drop): 16 × 1080p30 Live + PGM + Multiview + 2 Encodes ohne Drop; Ziel 4K30 mit 4 Live-Inputs | M |
 | NFA.3 | Latenz: intern ≤ 2 Frames; GUI-Monitor ≤ 3 Frames hinter Program | M |
 | NFA.4 | A/V-Synchronität ± ½ Frame über 8 h | M |
 | NFA.5 | Robustheit: Quelle fällt aus, Stream bricht ab, Datei fehlt → Program läuft weiter; Wiederverbinden automatisch | M |
 | NFA.6 | Crash-Isolation: GUI-Absturz stoppt weder Engine noch Senken noch API (siehe E.4) | M |
 | NFA.7 | Dauerlauf: 8 h Soak mit Last (16 Inputs, 2 Streams, Einzelaufnahme) ohne Speicher-/Latenzdrift; zusätzlich 48 h Betrieb ohne Neustart (P2) | M |
 | NFA.8 | Bildraten 23,976/24/25/29,97/30/50/59,94/60 p, 50/59,94/60 i; Auflösungen 640×360 bis 3840×2160 | M |
-| NFA.9 | Lizenz: Repo MIT-kompatibel, keine GPL-Abhängigkeit im Repo (`PROJEKT.md` Entscheidung 6); Laufzeit-Plugins Dritter getrennt (LGPL wie GStreamer und `gstcefsrc` nur dynamisch geladen, nie im Repo; ROADMAP §5.3) | M |
+| NFA.9 | Lizenz: Repo MIT-kompatibel, keine GPL-Abhängigkeit im Repo (`PROJEKT.md` Entscheidung 6); Laufzeit-Plugins Dritter getrennt (LGPL wie GStreamer und `gstcefsrc` nur dynamisch geladen, nie im Repo; DECISIONS 23.12.2026) | M |
 | NFA.10 | Bedienbarkeit unter Last: GUI-Reaktion < 50 ms, Tastenaktion → Program < 1 Frame + interne Latenz | M |
 | NFA.11 | Lokalisierung: alle Texte aus Katalogen, de/en | S |
 | NFA.12 | Sicherheit: APIs standardmäßig nur LAN/Loopback; keine Telemetrie; keine Herstellerdienste für Gäste | M |

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sound of a running output while it changes source, measured instead of
-# heard (todo „Hörtest: Abgriff-Wechsel“): a pattern input's steady tone is
+# heard (bus and tap switches): a pattern input's steady tone is
 # on program and on the bus "Stream"; an output (a recording, or SRT as a
 # receiver gets it) takes program, then switches to the bus and back
 # (set_output_bus), then the bus switches its tap before and after the

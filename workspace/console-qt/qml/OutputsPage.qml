@@ -7,7 +7,7 @@ import Kante
 import org.lmix.console
 
 /**
- * The Outputs page (docs/PLAN-SEITEN.md): recordings, streams, NDI and
+ * The Outputs page: recordings, streams, NDI and
  * screens in a list with state, running time and link health; start and
  * stop each, or the streams and recordings together; the selected one in
  * detail; the multiview. Stopping asks first (UI.10). Its own panic stops

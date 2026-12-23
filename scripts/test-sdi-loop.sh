@@ -60,7 +60,7 @@ MIN_BANNER_MAX=0.5
 
 cleanup() {
     for pid in "${PIDS[@]}"; do kill "$pid" 2>/dev/null || true; done
-    # strom may hang on SIGTERM (todo.md); it must let go of the card.
+    # strom may hang on SIGTERM; it must let go of the card.
     for _ in $(seq 1 20); do
         alive() { for pid in "${PIDS[@]}"; do kill -0 "$pid" 2>/dev/null && return 0; done; return 1; }
         alive || break

@@ -38,7 +38,7 @@ Item {
         : (channel.hpf.on || channel.eq.on))
     readonly property real floorDb: dynamics ? StripCurves.levelFloorDb : StripCurves.eqFloorDb
     // KanteLineChart takes a top of 0 as "the largest value": a hair
-    // above it keeps the dynamics scale at 0 dB (todo.md).
+    // above it keeps the dynamics scale at 0 dB.
     readonly property real ceilingDb: dynamics ? 1e-6 : StripCurves.eqCeilingDb
 
     /** What the curve shows, in words. */
