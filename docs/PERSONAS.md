@@ -13,6 +13,8 @@ P8–P10 gehören zum Show-Modus (`LASTENHEFT-SHOW.md`).
 
 ---
 
+H.n: Hardware-Prüfpunkte, offene in #262 und #263.
+
 ## P1 Ehrenamtliche Technik in einer Kirchengemeinde
 
 **Steckbrief**: Miriam, 52, macht seit zwei Jahren sonntags den Stream.
@@ -542,5 +544,5 @@ kein zweites GO, bis er losgelassen ist (Companion: Loslassen als
 **Befunde**: B46 lmix-core hing einmal 37 min, weil ein Engine-Aufruf
 ohne Zeitlimit unter dem Switcher-Lock wartete (behoben: #80; der VM-Check
 sichert bei einem Hänger die Threads); B47 seltener Rest eines gestoppten
-Slot-Flows in strom (todo.md); B48 Overlay-Leiste mit acht Kanälen eng
+Slot-Flows in strom (#261); B48 Overlay-Leiste mit acht Kanälen eng
 (eine Reihe; zwei Reihen passen nicht in die Spaltenhöhe).

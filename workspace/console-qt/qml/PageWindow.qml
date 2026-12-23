@@ -5,8 +5,8 @@ import org.kde.kirigami as Kirigami
 import Kante
 
 /**
- * A page in a window of its own, e.g. on a second screen (docs/PLAN-SEITEN.md,
- * "Seiten lösbar"). AppShell makes the page in here and takes it back
+ * A page in a window of its own, e.g. on a second screen (detachable
+ * pages). AppShell makes the page in here and takes it back
  * (`dockRequested`: the button, or closing the window). The window holds no
  * connection and no picture of its own: the page talks to the shell's
  * Core, and its input tiles draw their cells of the shell's tile picture

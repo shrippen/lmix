@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # M2b check without GPU: strom (CPU mixer) + lmix-core, driven over the
 # lmix API. Proves slot flows, preview/take, source swap and show file.
-# Picture quality, real latency and GPU paths: docs/HARDWARE-TODO.md.
+# Picture quality, real latency and GPU paths need real hardware.
 # With MIXER=cuda or gl the same checks run on a real GPU (acceptance on
 # hardware, H.27 ff.); they stay out of CI.
 #
@@ -42,7 +42,7 @@ TAP_INTERVAL=1.5
 # shared CI container can lag several seconds behind real time; a slow
 # engine passes, a wrong state still fails.
 SETTLE_S="${SETTLE_S:-20}"
-# No request waits for ever: a hung one held CI for 2 h (todo.md). A
+# No request waits for ever: a hung one held CI for 2 h. A
 # --max-time of its own (act, picture) comes later and wins.
 CURL_MAX_S=30
 curl() { command curl --max-time "$CURL_MAX_S" "$@"; }
@@ -87,7 +87,7 @@ fail() {
 pass() { echo "ok   $*"; }
 wait_for() {   # wait_for <seconds> <command…>: until the command succeeds
     # By the clock, not by tries: slow tries (pictures under load) made a
-    # wait of 20 s take half an hour (todo.md).
+    # wait of 20 s take half an hour.
     local deadline=$((SECONDS + $1)); shift
     until "$@"; do
         ((SECONDS < deadline)) || return 1
@@ -111,7 +111,7 @@ TRACEABLE=()
 # threads <pid> <file>: every thread's stack.
 threads() { gdb -p "$1" -batch -ex 'thread apply all bt' >"$2" 2>&1 || true; }
 
-# A hung lmix-core (seen once, todo.md) fails the action after two
+# A hung lmix-core (seen once) fails the action after two
 # minutes and leaves its threads in the work folder.
 act() {
     local out code
@@ -161,7 +161,7 @@ STROM_PID=$!
 PIDS+=("$STROM_PID")
 wait_up "$STROM/health" strom
 # A pipeline that does not reach NULL in time (seen once in CI after an
-# output's bus switch, todo.md): strom gives up after 30 s and goes on, the
+# output's bus switch): strom gives up after 30 s and goes on, the
 # test fails later. The stuck thread is still stuck then: keep its stack.
 # strom says "did not complete within" where it stops or drops a pipeline,
 # "did not complete in time" where it hands the error on (delete).
@@ -650,7 +650,7 @@ act '{"action":"transition","slot":1}' >/dev/null
 sleep 2   # two thirds into the fade
 kill_logo
 # Hold: program fades on to the dead source's last frame (CPU compositor
-# in the VM may show one black frame at the loss, HARDWARE-TODO).
+# in the VM may show one black frame at the loss).
 wait_for "$SETTLE_S" logo_pgm || fail "program lost the logo while the source was gone"
 [[ "$(input_state Logo)" == offline ]] || fail "dead source back before its file"
 running="$(curl -sf "$STROM/api/flows/$MIXER_ID" | jq -r '.flow.running')"
@@ -959,7 +959,7 @@ pass "clip end: hold on the last frame, fires, loops again"
 
 # --- latency (NFA.3): capture-to-program, CPU mixer in a VM ---
 # Budget here is generous (software compositing, no GPU); the real target
-# of two frames is checked on hardware (HARDWARE-TODO).
+# of two frames is checked on real hardware.
 LATENCY_BUDGET_MS="${LATENCY_BUDGET_MS:-150}"
 act '{"action":"cut_direct","input":"Ball"}' >/dev/null
 # About 20 samples: p95 then tolerates one hiccup of the shared VM (with 10

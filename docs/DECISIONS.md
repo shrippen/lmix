@@ -5644,7 +5644,8 @@ Builds (Load 30) und fiel angedockt wie gelöst gleich ab (Ruhe danach
 ## 2026-10-31 — Audio: Kurven je Kanalzug, ON/AFV als Umschalter
 
 Aus dem Dummy offen, nur Oberfläche (`docs/PLAN-SEITEN.md` „Stand“,
-Artboard `D-Audio` der Leinwand „lmix Arbeitsbereiche“). Der Kern bleibt
+Artboard `D-Audio` der Leinwand „lmix Arbeitsbereiche“,
+https://claude.ai/artifact/BFRjbxndxLaEMsYaT72ZVf). Der Kern bleibt
 unverändert.
 
 - **Zwei kleine Kurven je Zug** (`StripCurve.qml`): EQ (Hochpass und vier
@@ -8548,3 +8549,25 @@ umgewandelt. (2) Die Übersetzung bleibt.
 Einstellungsdatei muss laden. Die vorhandenen
 Übersetzungen bleiben im Code, bis Fund 7 behoben wird; bis dahin stehen sie als bekannte
 Abweichung in `ARCHITECTURE.md`.
+
+## 2026-12-23 — Pläne und Stand in Issues auf Gitea
+
+**Entscheidung** (Eigentümer 23.12.2026): Pläne und Stand stehen in Issues. `todo.md`,
+`docs/ROADMAP.md`, `HANDOVER.md`, `HARDWARE-TODO.md`, `PLAN-SEITEN.md` und `OMT-PLAN.md` sind
+entfernt; ältere Einträge hier nennen sie noch. Offene Hardware-Punkte (H.n) stehen in
+#262 und #263.
+
+Daraus bleibt gültig:
+
+- **Performance zuerst**: Kennzahl „max. Inputs @ Budget“ (1080p30, PGM + Multiview + 2 Encodes,
+  < 5 Frames Latenz, kein Drop). Frames bleiben von Decode bis Encode im GPU-Speicher; ein
+  Download im Hot-Path ist ein Fehler, außer an Senken, die CPU-Speicher brauchen. Kern neutral,
+  Ränder je Hersteller; kein Hersteller fällt auf CPU zurück.
+- **CEF-Lizenz** (geprüft 8.10.): `gstcefsrc` LGPL-2.1-or-later, CEF BSD-3-Clause; zur Laufzeit
+  geladen. Code nie ins Repo kopieren; Pakete brauchen LGPL-Text, Quellverweis und
+  CEF-/Chromium-Hinweise.
+- **OMT verworfen**: `openmediatransport-rs` (Protokoll neu implementiert, verboten); Brücke
+  `omtpw-bridge` (zusätzlicher Prozess und Encode-Hop gegen das Latenzbudget). libomt hat kein
+  Linux-Binärpaket; der Build braucht das .NET-8-SDK. `omt-rs` ist nicht auf crates.io
+  (Git-Abhängigkeit).
+- strom-Branch `lmix-pin-1019` nicht löschen: ältere lmix-Commits zeigen als Submodul darauf.

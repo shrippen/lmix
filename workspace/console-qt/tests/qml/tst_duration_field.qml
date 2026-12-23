@@ -3,7 +3,7 @@ import QtTest
 import "../../qml"
 
 /**
- * A time field (DurationField, PLAN-SEITEN "Stand"): an unreadable time is
+ * A time field (DurationField): an unreadable time is
  * not dropped. After Enter it stays in the field, marked, and the field
  * keeps the keys; leaving the field keeps it too. Nothing goes to the
  * cue until it reads. Another cue shown (`key`) shows that cue's time.

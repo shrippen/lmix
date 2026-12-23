@@ -8,8 +8,8 @@
 //!
 //! The buffer is counted in frames, not by strom's queued time: that one
 //! comes from the frames' timestamps, which a queue in a flow on the
-//! mixer's running time does not always turn into a delay (todo.md, VM
-//! test). Frames times the program rate is what waits.
+//! mixer's running time does not always turn into a delay (seen in the
+//! VM test). Frames times the program rate is what waits.
 
 use lmix_types::{Framerate, OutputId, OutputLoad};
 use std::collections::HashMap;

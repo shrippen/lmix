@@ -32,7 +32,7 @@ own, so a crash of the window stops no picture and no cue.
 | `workspace/console-qt/qml/` | The pages and dialogs. `Kante/` is a synced copy of the design system, never edited here. Translations in `../i18n/`. |
 | `workspace/lmix-script/` | Reads a script folder and loads its cue lists into lmix-core through the API. |
 | `workspace/selftest/`, `workspace/tools/` | A load and acceptance test straight at strom; a stand-in for the desktop portal in tests. |
-| `scripts/`, `packaging/`, `demo/`, `examples/`, `docs/`, `tools/` | Tests and measurements (those on real hardware name it in their header); desktop file and systemd units; the demo start and screenshots; small clients; requirements, plans, decisions; the structure check (synced copy). |
+| `scripts/`, `packaging/`, `demo/`, `examples/`, `docs/`, `tools/` | Tests and measurements (those on real hardware name it in their header); desktop file and systemd units; the demo start and screenshots; small clients; requirements, decisions; the structure check (synced copy). |
 
 ## Layers
 

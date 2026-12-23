@@ -6,7 +6,7 @@ import Kante
 import org.lmix.console
 
 /**
- * The Setup page (docs/PLAN-SEITEN.md): what used to be spread over menus
+ * The Setup page: what used to be spread over menus
  * and buttons, in sections. The show's settings travel with the show;
  * this computer's stay here (targets, keys, style).
  */

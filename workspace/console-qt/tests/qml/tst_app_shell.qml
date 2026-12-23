@@ -6,7 +6,7 @@ import "../../qml"
 
 /**
  * The window with pages (AppShell) and a page in a window of its own
- * (docs/PLAN-SEITEN.md, "Seiten lösbar"): the page goes into a PageWindow
+ * (detachable pages): the page goes into a PageWindow
  * and comes back, made anew each time (one at a time, so no picture runs
  * twice); the main window keeps one page; Ctrl+n and the bar bring a
  * detached page's window to the front; the place stays in the settings
@@ -214,7 +214,7 @@ TestCase {
         verify(shell.pageArrangement.places.show.detached)
     }
 
-    // A window torn down with a Kante dialog in it crashed (todo.md, Kante):
+    // A window torn down with a Kante dialog in it crashed (KanteDialogSkin):
     // docking releases it, quitting empties it first.
     function test_a_window_goes_down_cleanly() {
         shell.detachPage("show")

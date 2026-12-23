@@ -9,7 +9,7 @@ import org.lmix.console
 
 /**
  * The Mix page: switches inputs live (LASTENHEFT.md). The window around
- * it is AppShell (docs/PLAN-SEITEN.md).
+ * it is AppShell.
  */
 AppPage {
     id: root

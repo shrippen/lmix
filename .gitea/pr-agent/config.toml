@@ -31,8 +31,8 @@ Report only findings that matter:
   Name file and line.
 - Security: anything reachable from the network (API, web pages, TCP,
   OSC) without the checks it needs.
-- Missing tests for new behaviour, and docs (docs/DECISIONS, ROADMAP,
-  HARDWARE-TODO) that the change made wrong.
+- Missing tests for new behaviour, and docs (docs/DECISIONS, issues on
+  Gitea) that the change made wrong.
 - Breaches of the repository rules (agent.md, RULES.md).
 
 Label each finding **Wichtig**, **Kleinigkeit** or **Bestand** as REVIEW.md

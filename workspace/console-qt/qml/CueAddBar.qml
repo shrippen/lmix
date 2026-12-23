@@ -6,7 +6,7 @@ import org.kde.kirigami as Kirigami
 import Kante
 
 /**
- * Adds a cue of each kind (PLAN-SEITEN, click dummy): after the chosen
+ * Adds a cue of each kind (click dummy): after the chosen
  * cue, inside its group too, or at the end of the list when standby is
  * past it; the inspector then shows the new cue. What a kind cannot do
  * without is asked first (a file, the actions) or taken from the chosen

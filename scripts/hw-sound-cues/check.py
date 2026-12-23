@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound cues on a real device (HARDWARE-TODO H.37), against a running
+"""Sound cues on a real device (SND.4, SND.12), against a running
 lmix-core with strom. Listens on the device's monitor source with `parec`.
 
   check.py <lmix-core url> <work dir>

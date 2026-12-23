@@ -4,7 +4,7 @@ Stand 2026-10-16, Entwurf 3: abgeglichen mit dem QLab-5-Handbuch; Licht,
 Objekt-Audio, Effekt-Plugins und Timecode aufgenommen. Entscheidungen in §6
 (User 2026-10-16), S-E.3 und S-E.13 am 2026-10-17.
 Ergänzt `LASTENHEFT.md` (Bildmischer) um die Seite Show über demselben
-`lmix-core` (seit 2026-10-23 eine App mit Seiten, `docs/PLAN-SEITEN.md`). Abweichungen von `PROJEKT.md`, `ROADMAP.md` oder
+`lmix-core` (seit 2026-10-23 eine App mit Seiten, DECISIONS). Abweichungen von `PROJEKT.md` oder
 `LASTENHEFT.md` stehen in §6 zur Entscheidung, nicht stillschweigend.
 
 Dieses Dokument beschreibt **was** der Show-Modus können muss, nicht **wie**.
@@ -539,5 +539,5 @@ Show-Abnahmen spielen sie zusammen mit P7 (Theater-Video) durch.
 - QLab-5-Handbuch, <https://qlab.app/docs/v5/> (abgerufen 2026-10-16,
   97 Seiten; lokal außerhalb des Repos). Zuordnung Anforderung →
   Handbuchseite: `LASTENHEFT-SHOW-QUELLEN.md`.
-- Bestand lmix: `LASTENHEFT.md`, `ROADMAP.md`, `lmix-types/src/automation.rs`,
+- Bestand lmix: `LASTENHEFT.md`, `lmix-types/src/automation.rs`,
   `lmix-types/src/action.rs` (Stand 2026-10-16).

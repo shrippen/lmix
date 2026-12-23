@@ -1,5 +1,5 @@
 //! lmix in Qt Quick / Kirigami (GUI-SHELL.md): one window with pages
-//! (Mix, Show, ...; docs/PLAN-SEITEN.md). A client of lmix-core, with live
+//! (Mix, Show, ...). A client of lmix-core, with live
 //! monitors drawn by GStreamer straight into QML items; several can run at
 //! the same time against the same lmix-core.
 

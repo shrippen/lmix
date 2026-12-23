@@ -25,7 +25,7 @@ import QtQuick
  *   to 1.5 × the threshold (+3.5 dB) and the line after it starts anew
  *   at the knee's end, so the curve steps up by ~1.4 dB there at 4:1:
  *   drawn as it is (checked against lsp-dsp-units' own `curve()`,
- *   2026-10-31; todo.md).
+ *   2026-10-31; not reported upstream yet).
  *
  * Only the static (steady) curves: attack, release and the detector's
  * smoothing are left out. A section that is off is flat (EQ) or the

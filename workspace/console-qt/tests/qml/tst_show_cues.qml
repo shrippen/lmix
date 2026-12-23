@@ -3,7 +3,7 @@ import QtTest
 import "../../qml"
 
 /**
- * The Show page's cue editing (PLAN-SEITEN "Stand"): the bar adds one cue
+ * The Show page's cue editing (Edit mode): the bar adds one cue
  * of a kind with `add_cue` after the chosen cue and chooses it; the time
  * fields of a running cue show its progress; the inspector edits the file,
  * the stage, what a fade fades and a sound's crosspoints.

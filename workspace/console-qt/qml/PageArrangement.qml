@@ -2,7 +2,7 @@ import QtQuick
 
 /**
  * Which pages are in a window of their own and where those windows were
- * (docs/PLAN-SEITEN.md, "Seiten lösbar"), as one JSON text the window keeps
+ * (detachable pages), as one JSON text the window keeps
  * in its settings (`pages/windows` in lmix.conf, per machine):
  *
  *   { "show": { "detached": true, "x": 1920, "y": 0, "width": 1280,

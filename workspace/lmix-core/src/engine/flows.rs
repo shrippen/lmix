@@ -11,7 +11,7 @@
 //!
 //! Flow ids are fixed per slot (UUID v5), so the `inter` channel name
 //! `strom_<flow>_<block>` never changes: swapping a source rebuilds only
-//! its slot flow, the mixer keeps running (INP.1, ROADMAP 2b.1).
+//! its slot flow, the mixer keeps running (INP.1).
 
 use strom_types::block::{BlockInstance, Position};
 use strom_types::element::{Element, Link};
@@ -1259,7 +1259,7 @@ fn add_card_sound(flow: &mut Flow, card: CardOut, pairs: &[(u32, String)]) {
         _ => {
             // The sound carries the mixer's running time (hours): from
             // zero the mixer filled all of that first, and pair 2 came
-            // tens of seconds late (todo 27.10.).
+            // tens of seconds late (seen 27.10.).
             flow.elements.push(element(
                 CARD_PAIRS,
                 "audiomixer",

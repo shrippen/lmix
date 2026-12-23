@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Program while the mixer grows and shrinks (todo „Mischer wächst mit“,
+# Program while the mixer grows and shrinks (mixer inputs added at runtime,
 # DECISIONS 31.10.2026): one pattern input (moving ball, steady tone) on
 # program and recorded, then COUNT more inputs added one after another
 # (each gets its mixer input and audio channel while the mixer runs),

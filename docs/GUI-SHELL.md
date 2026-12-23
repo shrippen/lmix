@@ -1,4 +1,4 @@
-# GUI-Shell: egui oder Qt Quick (ROADMAP 3.5, G.1)
+# GUI-Shell: egui oder Qt Quick (G.1)
 
 Stand 2026-10-09. **Entschieden (User): Qt Quick/Kirigami über cxx-qt**,
 Umstieg in den drei Schritten der Empfehlung unten.
@@ -200,7 +200,10 @@ Ansicht liefert die Qt-Console mit `RUST_LOG=lmix=debug`.
 ## Eine App mit Seiten (2026-10-23)
 
 Ein Programm `lmix` statt `lmix-mixer` und `lmix-show` (DECISIONS
-2026-10-23, Plan und Reihenfolge in `docs/PLAN-SEITEN.md`):
+2026-10-23; Offenes in #264). Grundsätze: eine Shell, gemeinsame Bausteine statt eigener je
+Seite; ein Seitenwechsel hält nichts an (der Ablauf liegt in `lmix-core`, ein Punkt in der Leiste
+zeigt, wo etwas läuft); Panik und Status immer erreichbar; Arbeitsplätze statt Programme: dieselbe App
+verbindet sich mit einem Kern und zeigt je nach Profil nur bestimmte Seiten.
 
 - `AppShell.qml` ist das Fenster: Kopfzeile (File-Menü, Show-Datei,
   Aufnahme/Stream, Verbindung, Tasten-Übersicht, Uhr), die Seiten in einem
@@ -226,7 +229,7 @@ Ein Programm `lmix` statt `lmix-mixer` und `lmix-show` (DECISIONS
 ## Seiten im eigenen Fenster (2026-10-31)
 
 Eine Seite lässt sich in ein eigenes Fenster lösen, etwa auf einen zweiten
-Bildschirm (Entscheidung Click-Dummy 1, `docs/PLAN-SEITEN.md`, DECISIONS
+Bildschirm (Entscheidung Click-Dummy 1, DECISIONS
 2026-10-31):
 
 - `Main.qml` gibt die Seiten als `AppShell.PageEntry` (Kennung und

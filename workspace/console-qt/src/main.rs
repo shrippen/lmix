@@ -1,5 +1,5 @@
 //! lmix: one window with pages (Mix, Show, ...) over lmix-core
-//! (docs/PLAN-SEITEN.md).
+//! (one app with pages).
 
 mod app;
 mod atlas_cell;

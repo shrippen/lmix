@@ -5,7 +5,7 @@ import org.kde.kirigami as Kirigami
 import Kante
 
 /**
- * The Show page's side bar (PLAN-SEITEN, click dummy): what runs, the
+ * The Show page's side bar (click dummy): what runs, the
  * cue lists and the moods (MOOD.6). Running cues fill their row as they go, with the time gone and
  * the time left (SUI.4); a list chosen here becomes the active one, so GO
  * means it. Pause and pads wait for the core (RUN.5, RUN.12).
